@@ -1,0 +1,142 @@
+.pdf-page .resume-card {
+    padding: 40px;
+    font-size: 14px;
+    line-height: 1.48;
+}
+
+.pdf-page .resume-preview-header {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+}
+
+.pdf-page .preview-photo {
+    display: block;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.pdf-page .resume-preview-header h1,
+.pdf-page .resume-preview-header h3,
+.pdf-page .resume-preview-header p {
+    margin: 0;
+}
+
+.pdf-page .resume-preview-header h3 {
+    margin-top: 4px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.pdf-page .contact-info,
+.pdf-page .social-links {
+    display: block;
+    font-size: 13px;
+}
+
+.pdf-page .resume-card section {
+    margin: 0 0 21px;
+}
+
+.pdf-page .resume-card section h2 {
+    margin: 0 0 11px;
+    padding-bottom: 7px;
+    font-size: 15px;
+    line-height: 1.25;
+}
+
+.pdf-page .resume-card section > p {
+    margin: 0;
+}
+
+.pdf-page .preview-entry {
+    display: grid;
+    gap: 3px;
+    margin: 0 0 15px;
+}
+
+.pdf-page .preview-entry:last-child {
+    margin-bottom: 0;
+}
+
+.pdf-page .preview-entry strong,
+.pdf-page .preview-entry span,
+.pdf-page .preview-entry p {
+    display: block;
+}
+
+.pdf-page .preview-entry strong {
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.pdf-page .preview-entry span {
+    margin-top: 1px;
+    line-height: 1.35;
+}
+
+.pdf-page .preview-entry p {
+    margin: 4px 0 0;
+    line-height: 1.45;
+}
+
+.pdf-page .skills-container {
+    display: grid !important;
+    gap: 5px;
+}
+
+.pdf-page .skills-container span {
+    display: block;
+    width: fit-content;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+    color: inherit !important;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.pdf-page .skills-container span::before {
+    content: "\2022  ";
+    font-weight: 900;
+}
+
+.pdf-page .certifications-list {
+    display: grid;
+    gap: 8px;
+}
+
+.pdf-page .certification-item {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    padding-left: 16px;
+}
+
+.pdf-page .certification-item::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: "\2022";
+    font-weight: 900;
+}
+
+.pdf-page .certification-item strong,
+.pdf-page .certification-item span {
+    display: block;
+    line-height: 1.35;
+}
+
+.pdf-page .resume-card section,
+.pdf-page .preview-entry,
+.pdf-page .certification-item,
+.pdf-page .resume-preview-header {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}

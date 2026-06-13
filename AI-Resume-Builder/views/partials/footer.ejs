@@ -1,0 +1,56 @@
+<footer class="app-footer">
+        <span class="brand-name">CareerForge</span>
+        <span>Resume building and career portfolio workspace</span>
+    </footer>
+
+    <script src="/js/resume.js"></script>
+    <script>
+        const themeNames = ["light", "dark", "black"];
+        const savedTheme = localStorage.getItem("careerforge-theme") || "light";
+        document.documentElement.dataset.theme = savedTheme;
+
+        function updateThemeButton(theme) {
+            const btn = document.querySelector("[data-theme-toggle]");
+            if (!btn) return;
+            const labels = { light: "Light", dark: "Dark", black: "Black" };
+            btn.textContent = labels[theme] || "Theme";
+        }
+
+        updateThemeButton(savedTheme);
+
+        document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+            const current = document.documentElement.dataset.theme || "light";
+            const next = themeNames[(themeNames.indexOf(current) + 1) % themeNames.length];
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem("careerforge-theme", next);
+            updateThemeButton(next);
+        });
+
+        document.querySelector('[data-menu-toggle]')?.addEventListener('click', () => {
+            document.querySelector('[data-top-nav]')?.classList.toggle('open');
+            document.querySelector('[data-sidebar]')?.classList.toggle('open');
+        });
+
+        document.querySelector('[data-profile-toggle]')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.querySelector('[data-profile-menu]')?.classList.toggle('open');
+        });
+
+        document.addEventListener('click', () => {
+            document.querySelector('[data-profile-menu]')?.classList.remove('open');
+        });
+
+        document.querySelectorAll('[data-logout-open]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelector('[data-logout-modal]')?.classList.add('open');
+            });
+        });
+
+        document.querySelectorAll('[data-logout-close]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelector('[data-logout-modal]')?.classList.remove('open');
+            });
+        });
+    </script>
+</body>
+</html>

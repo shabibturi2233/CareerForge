@@ -1,0 +1,94 @@
+<%- include('../partials/header.ejs') %>
+
+<div class="page-container">
+    <%- include('../partials/sidebar.ejs') %>
+
+    <main class="content">
+
+        <div class="profile-header">
+            <div class="profile-identity">
+                <% if (profile && profile.profileImage) { %>
+                    <img class="profile-photo" src="<%= profile.profileImage %>" alt="<%= profile.name %>">
+                <% } else { %>
+                    <span class="profile-photo placeholder"><%= (profile && profile.name ? profile.name : 'U').charAt(0).toUpperCase() %></span>
+                <% } %>
+                <div>
+                    <span class="eyebrow">Professional Profile</span>
+                    <h1><%= profile.name %></h1>
+                    <p class="muted"><%= profile.headline || 'Add a headline to describe your target role.' %></p>
+                </div>
+            </div>
+            <button class="btn btn-primary" type="submit" form="profile-form">Save profile</button>
+        </div>
+
+        <% if (message) { %><div class="alert success"><%= message %></div><% } %>
+        <% if (error) { %><div class="alert error"><%= error %></div><% } %>
+
+        <form id="profile-form" class="profile-form" action="/profile" method="POST" enctype="multipart/form-data">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Basic Information</h2>
+                </div>
+                <div class="form-grid">
+                    <label>Full name
+                        <input type="text" name="name" value="<%= profile.name || '' %>" required>
+                    </label>
+                    <label>Email
+                        <input type="email" value="<%= profile.email || '' %>" disabled>
+                    </label>
+                    <label>Phone
+                        <input type="tel" name="phone" value="<%= profile.phone || '' %>" placeholder="+1 234 567 8900">
+                    </label>
+                    <label>Location
+                        <input type="text" name="location" value="<%= profile.location || '' %>" placeholder="City, Country">
+                    </label>
+                    <label>Headline
+                        <input type="text" name="headline" value="<%= profile.headline || '' %>" placeholder="Frontend Developer | MERN Stack">
+                    </label>
+                    <label>Profile image
+                        <input type="file" name="profileImage" accept=".jpg,.jpeg,.png,.webp">
+                    </label>
+                </div>
+                <label style="margin-top:14px">Bio
+                    <textarea name="bio" rows="4" placeholder="Briefly describe your strengths and career goals."><%= profile.bio || '' %></textarea>
+                </label>
+            </div>
+
+            <div class="profile-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Skills</h2>
+                        <span class="tag">comma separated</span>
+                    </div>
+                    <textarea name="skills" rows="5" placeholder="JavaScript, Node.js, React, MongoDB, CSS"><%= (profile.skills || []).join(', ') %></textarea>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Education</h2>
+                        <span class="tag">one per line</span>
+                    </div>
+                    <textarea name="education" rows="5" placeholder="Degree | Institution | Year"><%= (profile.education || []).map(i => [i.degree, i.institution, i.year].filter(Boolean).join(' | ')).join('\n') %></textarea>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Experience</h2>
+                        <span class="tag">one per line</span>
+                    </div>
+                    <textarea name="experience" rows="6" placeholder="Role | Company | Duration | Description"><%= (profile.experience || []).map(i => [i.role, i.company, i.duration, i.description].filter(Boolean).join(' | ')).join('\n') %></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="/dashboard" class="btn btn-light">Cancel</a>
+                <button class="btn btn-primary" type="submit">Save profile</button>
+            </div>
+
+        </form>
+
+    </main>
+</div>
+
+<%- include('../partials/footer.ejs') %>

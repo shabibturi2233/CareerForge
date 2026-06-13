@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | CareerForge</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+        document.documentElement.dataset.theme = localStorage.getItem("careerforge-theme") || "light";
+    </script>
+</head>
+<body class="auth-body">
+    <main class="auth-shell">
+
+        <!-- LEFT: COPY -->
+        <section class="auth-copy">
+            <a class="brand" href="/">
+                <span class="brand-mark">CF</span>
+                <span>CareerForge</span>
+            </a>
+            <h1>Your career<br>starts<br><span style="color:var(--primary)">here.</span></h1>
+            <p>Build a resume that stands out. Free, fast, and built for students and professionals alike.</p>
+            <div class="auth-features">
+                <div class="auth-feature-item">Free account, no credit card ever</div>
+                <div class="auth-feature-item">Save unlimited resume versions</div>
+                <div class="auth-feature-item">Export to PDF in one click</div>
+                <div class="auth-feature-item">ATS-optimized templates included</div>
+            </div>
+        </section>
+
+        <!-- RIGHT: FORM -->
+        <section class="auth-card">
+            <h2>Create account</h2>
+            <p class="subtitle muted">Free forever. Takes 30 seconds.</p>
+
+            <% if (error) { %>
+                <div class="alert error"><%= error %></div>
+            <% } %>
+
+            <form class="auth-form" action="/register" method="POST">
+                <label>Full name
+                    <input
+                        type="text"
+                        name="name"
+                        value="<%= old.name || '' %>"
+                        placeholder="Your full name"
+                        autocomplete="name"
+                        required
+                    >
+                </label>
+                <label>Email address
+                    <input
+                        type="email"
+                        name="email"
+                        value="<%= old.email || '' %>"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </label>
+                <input type="hidden" name="role" value="student">
+                <label>Password
+                    <span class="password-field">
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="At least 6 characters"
+                            minlength="6"
+                            autocomplete="new-password"
+                            required
+                        >
+                        <button type="button" data-toggle-password>Show</button>
+                    </span>
+                </label>
+                <button class="btn btn-primary btn-block" type="submit">Create my account</button>
+            </form>
+
+            <p class="auth-switch">Already have an account? <a href="/login">Sign in</a></p>
+        </section>
+
+    </main>
+
+    <script>
+        document.querySelector('[data-toggle-password]')?.addEventListener('click', (e) => {
+            const input = e.currentTarget.previousElementSibling;
+            input.type = input.type === 'password' ? 'text' : 'password';
+            e.currentTarget.textContent = input.type === 'password' ? 'Show' : 'Hide';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof title !== 'undefined' ? title : 'CareerForge' %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script>
+        document.documentElement.dataset.theme = localStorage.getItem("careerforge-theme") || "light";
+    </script>
+</head>
+<body>
+    <header class="app-navbar">
+        <a class="brand" href="<%= typeof user !== 'undefined' && user ? '/dashboard' : '/' %>">
+            <span class="brand-mark">CF</span>
+            <span>CareerForge</span>
+        </a>
+
+        <button class="mobile-menu-btn" type="button" data-menu-toggle aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="top-nav" data-top-nav>
+            <% const currentPath = typeof activePage !== 'undefined' ? activePage : ''; %>
+            <% if (typeof user !== 'undefined' && user) { %>
+                <a class="<%= currentPath === 'dashboard' ? 'active' : '' %>" href="/dashboard">Dashboard</a>
+                <% if (user.role === 'student') { %>
+                    <a class="<%= currentPath === 'builder' ? 'active' : '' %>" href="/resume-builder">Builder</a>
+                    <a class="<%= currentPath === 'resumes' ? 'active' : '' %>" href="/my-resumes">My Resumes</a>
+                    <a class="<%= currentPath === 'profile' ? 'active' : '' %>" href="/profile">Profile</a>
+                <% } %>
+                <button class="theme-toggle" type="button" data-theme-toggle aria-label="Change theme">Theme</button>
+                <div class="profile-menu">
+                    <button class="profile-trigger" type="button" data-profile-toggle>
+                        <% if (user.profileImage) { %>
+                            <span class="avatar avatar-sm"><img src="<%= user.profileImage %>" alt="<%= user.name %>"></span>
+                        <% } else { %>
+                            <span class="avatar avatar-sm"><%= (user.name || 'U').charAt(0).toUpperCase() %></span>
+                        <% } %>
+                        <span><%= user.name %></span>
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="color:var(--muted)">
+                            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="profile-dropdown" data-profile-menu>
+                        <a href="/profile">My Profile</a>
+                        <a href="/my-resumes">My Resumes</a>
+                        <div class="divider"></div>
+                        <button type="button" data-logout-open>Log out</button>
+                    </div>
+                </div>
+            <% } else { %>
+                <a href="/login">Login</a>
+                <a class="btn btn-primary btn-sm" href="/register">Get started</a>
+            <% } %>
+        </nav>
+    </header>
+
+    <div class="logout-modal" data-logout-modal aria-hidden="true">
+        <div class="logout-dialog" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+            <h2 id="logout-title">Log out?</h2>
+            <p>Your session will be closed and you'll be returned to the login page.</p>
+            <div class="dialog-actions">
+                <button class="btn btn-light" type="button" data-logout-close>Cancel</button>
+                <form action="/logout" method="POST" style="display:inline">
+                    <button class="btn btn-danger" type="submit">Log out</button>
+                </form>
+            </div>
+        </div>
+    </div>

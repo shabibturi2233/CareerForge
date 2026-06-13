@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= resume.name || 'Resume' %></title>
+    <style><%- baseCss %></style>
+    <style><%- dashboardCss %></style>
+    <style><%- pdfCss %></style>
+    <style>
+        @page { size: A4; margin: 12mm; }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        html, body { margin: 0; min-height: 0; background: #ffffff; }
+        body { font-family: Inter, Arial, sans-serif; }
+        .pdf-page { width: 100%; }
+        .resume-card.black-luxury {
+            width: 100%;
+            min-height: calc(297mm - 24mm);
+            border: 1px solid #d4af37;
+            border-radius: 0;
+            background: #050505;
+            color: #f8f4e8;
+            box-shadow: none;
+        }
+        .resume-card section, .preview-entry, .resume-preview-header { break-inside: avoid; page-break-inside: avoid; }
+        .resume-card h1, .resume-card section h2 { color: #d4af37; }
+        .resume-card h1 { font-size: 31px; line-height: 1.15; }
+        .resume-card section h2, .resume-card .resume-preview-header { border-color: #d4af37; }
+        .preview-entry span, .contact-info, .social-links { color: #d8c893; }
+        .skills-container span { border: 1px solid #d4af37; background: #211b08; color: #d4af37; }
+        .resume-card .contact-info span + span::before, .resume-card .social-links a + a::before { content: " | "; }
+        .social-links a { color: inherit; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <main class="pdf-page">
+        <article class="resume-card black-luxury">
+            <header class="resume-preview-header">
+                <% if (showPhoto) { %><img src="<%= photoSource %>" class="preview-photo" alt=""><% } %>
+                <h1><%= resume.name || '' %></h1>
+                <h3><%= resume.title || '' %></h3>
+                <p class="contact-info"><% if (resume.email) { %><span><%= resume.email %></span><% } %><% if (resume.phone) { %><span><%= resume.phone %></span><% } %><% if (resume.location) { %><span><%= resume.location %></span><% } %></p>
+                <p class="social-links"><% if (resume.linkedin) { %><a href="<%= resume.linkedin %>">LinkedIn</a><% } %><% if (resume.github) { %><a href="<%= resume.github %>">GitHub</a><% } %></p>
+            </header>
+            <% if (resume.summary) { %><section><h2>Professional Summary</h2><p><%= resume.summary %></p></section><% } %>
+            <% if (experienceItems.length) { %><section><h2>Experience</h2><% experienceItems.forEach(item => { %><div class="preview-entry"><strong><%= item.role || item.text || '' %></strong><% if ([item.company, item.duration].filter(Boolean).length) { %><span><%= [item.company, item.duration].filter(Boolean).join(' | ') %></span><% } %><% if (item.description) { %><p><%= item.description %></p><% } %></div><% }) %></section><% } %>
+            <% if (educationItems.length) { %><section><h2>Education</h2><% educationItems.forEach(item => { %><div class="preview-entry"><strong><%= item.degree || item.text || '' %></strong><% if ([item.institution, item.year].filter(Boolean).length) { %><span><%= [item.institution, item.year].filter(Boolean).join(' | ') %></span><% } %></div><% }) %></section><% } %>
+            <% if (projectItems.length) { %><section><h2>Projects</h2><% projectItems.forEach(item => { %><div class="preview-entry"><strong><%= item.name || item.text || '' %></strong><% if (item.link) { %><span><%= item.link %></span><% } %><% if (item.description) { %><p><%= item.description %></p><% } %></div><% }) %></section><% } %>
+            <% if (skillsArray.length) { %><section><h2>Skills</h2><div class="skills-container"><% skillsArray.forEach(skill => { %><span><%= skill %></span><% }) %></div></section><% } %>
+            <% if (certificationItems.length) { %><section><h2>Certifications</h2><div class="certifications-list"><% certificationItems.forEach(item => { %><div class="certification-item"><strong><%= item.name || item.text || '' %></strong><% if ([item.issuer, item.year].filter(Boolean).length) { %><span><%= [item.issuer, item.year].filter(Boolean).join(' | ') %></span><% } %></div><% }) %></div></section><% } %>
+        </article>
+    </main>
+</body>
+</html>

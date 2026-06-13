@@ -1,0 +1,108 @@
+<%- include('../partials/header.ejs') %>
+
+<div class="page-container">
+    <%- include('../partials/sidebar.ejs') %>
+
+    <main class="content">
+
+        <div class="page-header">
+            <div>
+                <span class="eyebrow">CareerForge Workspace</span>
+                <h1>Welcome back, <span style="color:var(--primary)"><%= user.name.split(' ')[0] %></span></h1>
+                <p class="muted">Build targeted resumes and manage your professional portfolio.</p>
+            </div>
+            <a class="btn btn-primary" href="/resume-builder">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                New resume
+            </a>
+        </div>
+
+        <div class="stats-grid">
+            <a class="stat-card stat-link" href="/my-resumes">
+                <div class="stat-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 3h8l4 4v11a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M13 3v4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <div class="stat-card-val"><%= stats.totalResumes %></div>
+                <div class="stat-card-lbl">Total Resumes</div>
+            </a>
+            <a class="stat-card stat-link" href="/resume-builder">
+                <div class="stat-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+                </div>
+                <div class="stat-card-val">6</div>
+                <div class="stat-card-lbl">Templates</div>
+            </a>
+            <a class="stat-card stat-link" href="/profile">
+                <div class="stat-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 18c0-3.866 3.134-6 7-6s7 2.134 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <div class="stat-card-val"><%= stats.profileCompletion %>%</div>
+                <div class="stat-card-lbl">Profile Complete</div>
+            </a>
+            <div class="stat-card">
+                <div class="stat-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.4 5.4L18 8.3l-4 3.9.9 5.5L10 15l-4.9 2.7.9-5.5-4-3.9 5.6-.9L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="stat-card-val">PDF</div>
+                <div class="stat-card-lbl">Export Format</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <h2>Quick Actions</h2>
+                </div>
+                <div class="action-list">
+                    <a href="/resume-builder">
+                        <div class="action-icon">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        </div>
+                        <div>
+                            <strong>Start a new resume</strong>
+                            <span>Pick a template and build</span>
+                        </div>
+                        <svg class="action-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <a href="/my-resumes">
+                        <div class="action-icon">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 2h6l3 3v9a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/></svg>
+                        </div>
+                        <div>
+                            <strong>Manage saved resumes</strong>
+                            <span>View, edit or download</span>
+                        </div>
+                        <svg class="action-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <a href="/profile">
+                        <div class="action-icon">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 14c0-3.314 2.686-5 6-5s6 1.686 6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        </div>
+                        <div>
+                            <strong>Update profile details</strong>
+                            <span>Skills, education, experience</span>
+                        </div>
+                        <svg class="action-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <h2>Profile Strength</h2>
+                    <span class="tag"><%= stats.profileCompletion %>%</span>
+                </div>
+                <div class="progress-track">
+                    <span style="width:<%= stats.profileCompletion %>%"></span>
+                </div>
+                <p class="muted" style="margin-top:14px;font-size:14px;line-height:1.6">
+                    Complete your profile image, skills, education, and experience to build stronger, more detailed resumes.
+                </p>
+                <a href="/profile" class="btn btn-outline btn-sm" style="margin-top:16px">Complete profile</a>
+            </article>
+        </div>
+
+    </main>
+</div>
+
+<%- include('../partials/footer.ejs') %>

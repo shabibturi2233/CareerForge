@@ -1,0 +1,89 @@
+<%- include('../partials/header.ejs') %>
+
+<div class="page-container">
+    <%- include('../partials/sidebar.ejs') %>
+
+    <main class="content">
+
+        <div class="page-header">
+            <div>
+                <span class="eyebrow">Admin Workspace</span>
+                <h1>Welcome, <span style="color:var(--primary)"><%= user.name.split(' ')[0] %></span></h1>
+                <p class="muted">Monitor users, resumes, templates, and platform activity.</p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 17c0-3.314 2.686-5 6-5s6 1.686 6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 9c1.5 0 4 .9 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="5.5" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
+                </div>
+                <div class="stat-card-val">0</div>
+                <div class="stat-card-lbl">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 3h8l4 4v11a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5"/><path d="M13 3v4h4M7 9h6M7 12h6M7 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <div class="stat-card-val">0</div>
+                <div class="stat-card-lbl">Total Resumes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+                </div>
+                <div class="stat-card-val">6</div>
+                <div class="stat-card-lbl">Resume Templates</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M3 18c0-3.866 3.134-6 7-6s7 2.134 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <div class="stat-card-val">0</div>
+                <div class="stat-card-lbl">Portfolio Profiles</div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Admin Actions</h2>
+                <span class="tag">Superuser</span>
+            </div>
+            <div class="action-list">
+                <a href="/admin/users">
+                    <div class="action-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="5" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M1 13c0-2.761 2.239-4 5-4s5 1.239 5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M11 7.5c1.2 0 3 .7 3 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="4" r="1.5" stroke="currentColor" stroke-width="1.4"/></svg>
+                    </div>
+                    <div>
+                        <strong>Manage users</strong>
+                        <span>View, edit or remove accounts</span>
+                    </div>
+                    <svg class="action-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a href="/admin/resumes">
+                    <div class="action-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 2h6l3 3v9a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.4"/><path d="M10 2v3h3M6 7h4M6 9.5h4M6 12h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    </div>
+                    <div>
+                        <strong>View all resumes</strong>
+                        <span>Browse platform-wide resume submissions</span>
+                    </div>
+                    <svg class="action-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a href="/admin/templates">
+                    <div class="action-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="1" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.4"/></svg>
+                    </div>
+                    <div>
+                        <strong>Edit templates</strong>
+                        <span>Manage resume layout configurations</span>
+                    </div>
+                    <svg class="action-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<%- include('../partials/footer.ejs') %>
